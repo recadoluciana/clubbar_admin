@@ -20,6 +20,7 @@ class LeadEstabelecimento {
   final String? mensagem;
   final double taxaProdutos;
   final double taxaIngressos;
+  final double? taxaMinimaIngresso;
   final bool contratoAssinado;
   final bool documentoConferido;
   final String? nomeTitularConferido;
@@ -46,6 +47,7 @@ class LeadEstabelecimento {
     required this.mensagem,
     required this.taxaProdutos,
     required this.taxaIngressos,
+    this.taxaMinimaIngresso,
     required this.contratoAssinado,
     required this.documentoConferido,
     required this.nomeTitularConferido,
@@ -86,6 +88,9 @@ class LeadEstabelecimento {
     mensagem: json['mensagem']?.toString(),
     taxaProdutos: double.tryParse(json['vrtaxaprod']?.toString() ?? '') ?? 5,
     taxaIngressos: double.tryParse(json['vrtaxaing']?.toString() ?? '') ?? 5,
+    taxaMinimaIngresso: double.tryParse(
+      json['vrtaxaminimaingresso']?.toString() ?? '',
+    ),
     contratoAssinado: json['contrato_assinado'] == true,
     documentoConferido: json['documento_conferido'] == true,
     nomeTitularConferido: json['nome_titular_conferido']?.toString(),

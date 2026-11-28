@@ -46,6 +46,7 @@ class _LeadEstabelecimentoFormPageState
   final _mensagem = TextEditingController();
   final _taxaProdutos = TextEditingController();
   final _taxaIngressos = TextEditingController();
+  final _minimoIngresso = TextEditingController();
 
   List<Map<String, dynamic>> _estados = [];
   List<Map<String, dynamic>> _cidades = [];
@@ -85,6 +86,11 @@ class _LeadEstabelecimentoFormPageState
     _mensagem.text = estabelecimento.mensagem ?? '';
     _taxaProdutos.text = estabelecimento.taxaProdutos.toStringAsFixed(2);
     _taxaIngressos.text = estabelecimento.taxaIngressos.toStringAsFixed(2);
+    _minimoIngresso.text =
+        estabelecimento.taxaMinimaIngresso
+            ?.toStringAsFixed(2)
+            .replaceAll('.', ',') ??
+        '';
     _tipo = estabelecimento.tipo;
     _tipoVenda = estabelecimento.tipoVenda;
     _cep.addListener(_aoAlterarCep);
@@ -110,6 +116,7 @@ class _LeadEstabelecimentoFormPageState
       _mensagem,
       _taxaProdutos,
       _taxaIngressos,
+      _minimoIngresso,
     ]) {
       controller.dispose();
     }
@@ -258,6 +265,9 @@ class _LeadEstabelecimentoFormPageState
           'mensagem': _opcional(_mensagem),
           'vrtaxaprod': _percentual(_taxaProdutos),
           'vrtaxaing': _percentual(_taxaIngressos),
+          if (_minimoIngresso.text.trim().isNotEmpty)
+            'vrtaxaminimaingresso':
+                _minimoIngresso.text.trim().replaceAll(',', '.'),
         },
       );
       if (!mounted) return;
@@ -527,6 +537,27 @@ class _LeadEstabelecimentoFormPageState
                                   ),
                                 ),
                               ],
+                            ),
+                            const SizedBox(height: 12),
+                            TextFormField(
+                              controller: _minimoIngresso,
+                              keyboardType: const TextInputType.numberWithOptions(
+                                decimal: true,
+                              ),
+                              decoration: _decoracao(
+                                'Valor mínimo por ingresso (R\$)',
+                                Icons.payments_outlined,
+                              ),
+                              validator: (texto) {
+                                final valor = texto?.trim() ?? '';
+                                if (valor.isEmpty &&
+                                    widget.estabelecimento.taxaMinimaIngresso == null) {
+                                  return null;
+                                }
+                                return RegExp(r'^[0-9]{1,8}([.,][0-9]{1,2})?$').hasMatch(valor)
+                                    ? null
+                                    : 'Informe um valor em reais com até duas casas decimais.';
+                              },
                             ),
                           ],
                         ),
