@@ -392,7 +392,7 @@ class LeadParceiroRepository {
         '';
   }
 
-  Future<void> criarRetificacao(
+  Future<bool?> criarRetificacao(
     int estabelecimentoId,
     Map<String, dynamic> dados,
   ) async {
@@ -405,6 +405,8 @@ class LeadParceiroRepository {
         _extrairErro(response.body, 'Erro ao enviar a retificação.'),
       );
     }
+    final resposta = jsonDecode(response.body) as Map;
+    return resposta['email_enviado'] as bool?;
   }
 
   Future<void> cancelarRetificacao(int retificacaoId) async {

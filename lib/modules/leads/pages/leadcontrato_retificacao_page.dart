@@ -240,12 +240,21 @@ class _LeadContratoRetificacaoPageState
         ),
       );
       if (confirmar != true) return;
-      await _repo.criarRetificacao(widget.estabelecimento.id, dados);
+      final emailEnviado = await _repo.criarRetificacao(widget.estabelecimento.id, dados);
       if (!mounted) return;
-      AppSnackBar.sucesso(
-        context,
-        'Retificação enviada para assinatura do lead.',
-      );
+      if (emailEnviado == true) {
+        AppSnackBar.sucesso(context, 'Retificação criada e aviso enviado por e-mail.');
+      } else {
+        await showDialog<void>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: const Text('Retificação criada'),
+            content: const Text('A retificação está disponível no portal, mas não foi possível confirmar o envio do e-mail. Avise o parceiro por outro canal.'),
+            actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Entendi'))],
+          ),
+        );
+      }
+      if (!mounted) return;
       await _carregar();
     } catch (e) {
       if (mounted) AppSnackBar.erro(context, _mensagem(e));
