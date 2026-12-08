@@ -11,6 +11,7 @@ import '../models/leadparceiro.dart';
 import '../repositories/leadparceiro_repository.dart';
 
 import 'leadparceiro_form_page.dart';
+import 'leadparceiro_converter_page.dart';
 import 'leadestabelecimento_form_page.dart';
 import 'leadcontrato_retificacao_page.dart';
 import 'leadcontratos_page.dart';
@@ -483,6 +484,21 @@ class _LeadEstabelecimentoListPageState
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (_) => LeadContratoRetificacaoPage(
+          lead: lead,
+          estabelecimento: estabelecimento,
+        ),
+      ),
+    );
+    if (mounted) await _carregar();
+  }
+
+  Future<void> _abrirConversao(
+    LeadParceiro lead,
+    LeadEstabelecimento estabelecimento,
+  ) async {
+    await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => LeadParceiroConverterPage(
           lead: lead,
           estabelecimento: estabelecimento,
         ),
@@ -1168,6 +1184,18 @@ class _LeadEstabelecimentoListPageState
                   backgroundColor: Colors.deepOrange.shade50,
                   side: BorderSide(color: Colors.deepOrange.shade400),
                 ),
+              ),
+            ),
+          ],
+          if (status == 'ACEITOU_PARCERIA' &&
+              estabelecimento.contratoAssinado) ...[
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: () => _abrirConversao(lead, estabelecimento),
+                icon: const Icon(Icons.storefront),
+                label: const Text('Concluir conversão em parceiro'),
               ),
             ),
           ],
