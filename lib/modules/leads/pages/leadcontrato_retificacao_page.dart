@@ -42,6 +42,14 @@ class _LeadContratoRetificacaoPageState
   late final TextEditingController _taxaProdutos;
   late final TextEditingController _taxaIngressos;
   late final TextEditingController _taxaMinima;
+  final _anuidade = TextEditingController();
+  final _mensalidade = TextEditingController();
+  final _prazoAnuidade = TextEditingController();
+  final _prazoMensalidade = TextEditingController();
+  final _prazoProdutos = TextEditingController();
+  bool _renovarTaxaProdutos = false;
+  bool _renovarAnuidade = false;
+  bool _renovarMensalidade = false;
   List<Map<String, dynamic>> _contratos = [];
   List<Map<String, dynamic>> _estados = [];
   List<Map<String, dynamic>> _cidades = [];
@@ -92,6 +100,11 @@ class _LeadContratoRetificacaoPageState
       _taxaProdutos,
       _taxaIngressos,
       _taxaMinima,
+      _anuidade,
+      _mensalidade,
+      _prazoAnuidade,
+      _prazoMensalidade,
+      _prazoProdutos,
     ]) {
       c.dispose();
     }
@@ -146,6 +159,11 @@ class _LeadContratoRetificacaoPageState
           _taxaProdutos.text = _numeroTexto(base['vrtaxaprod']);
           _taxaIngressos.text = _numeroTexto(base['vrtaxaing']);
           _taxaMinima.text = _numeroTexto(base['vrtaxaminimaingresso']);
+          _anuidade.text = base['vranuidade'] == null ? '' : _numeroTexto(base['vranuidade']);
+          _mensalidade.text = base['vrmensalidade'] == null ? '' : _numeroTexto(base['vrmensalidade']);
+          _prazoAnuidade.text = '${base['prazo_anuidade_meses'] ?? ''}';
+          _prazoMensalidade.text = '${base['prazo_mensalidade_meses'] ?? ''}';
+          _prazoProdutos.text = '${base['prazo_taxa_produtos_meses'] ?? ''}';
         }
         _carregando = false;
       });
@@ -195,6 +213,14 @@ class _LeadContratoRetificacaoPageState
       'vrtaxaprod': taxa(_taxaProdutos),
       'vrtaxaing': taxa(_taxaIngressos),
       'vrtaxaminimaingresso': taxa(_taxaMinima),
+      if (_anuidade.text.trim().isNotEmpty) 'vranuidade': taxa(_anuidade),
+      if (_mensalidade.text.trim().isNotEmpty) 'vrmensalidade': taxa(_mensalidade),
+      'prazo_anuidade_meses': int.tryParse(_prazoAnuidade.text.trim()),
+      'prazo_mensalidade_meses': int.tryParse(_prazoMensalidade.text.trim()),
+      'prazo_taxa_produtos_meses': int.tryParse(_prazoProdutos.text.trim()),
+      'renovar_taxa_produtos': _renovarTaxaProdutos,
+      'renovar_anuidade': _renovarAnuidade,
+      'renovar_mensalidade': _renovarMensalidade,
     };
   }
 
@@ -573,6 +599,35 @@ class _LeadContratoRetificacaoPageState
                                 'Valor mínimo cobrado por ingresso (R\$)',
                                 _taxaMinima,
                                 tipo: TextInputType.number,
+                              ),
+                              for (final campo in [(_anuidade, 'Anuidade (R\$)'), (_mensalidade, 'Mensalidade (R\$)')]) ...[
+                                const SizedBox(height: 12),
+                                _campo(campo.$2, campo.$1, tipo: const TextInputType.numberWithOptions(decimal: true),
+                                  validador: (v) => (v ?? '').trim().isEmpty || RegExp(r'^[0-9]{1,8}([.,][0-9]{1,2})?$').hasMatch(v!.trim()) ? null : 'Informe um valor válido.'),
+                              ],
+                              for (final campo in [(_prazoAnuidade, 'Prazo da anuidade (meses)'), (_prazoMensalidade, 'Prazo da mensalidade (meses)'), (_prazoProdutos, 'Prazo da taxa de produtos (meses)')]) ...[
+                                const SizedBox(height: 12),
+                                _campo(campo.$2, campo.$1, tipo: TextInputType.number,
+                                  formatadores: [FilteringTextInputFormatter.digitsOnly],
+                                  validador: (v) { final texto = (v ?? '').trim(); final n = int.tryParse(texto); return texto.isEmpty || (n != null && n >= 1 && n <= 1200) ? null : 'Informe de 1 a 1200 meses.'; }),
+                              ],
+                              SwitchListTile(
+                                title: const Text('Renovar anuidade'),
+                                subtitle: const Text('Inicia novo prazo na assinatura, mesmo sem mudar o valor.'),
+                                value: _renovarAnuidade,
+                                onChanged: (valor) => setState(() => _renovarAnuidade = valor),
+                              ),
+                              SwitchListTile(
+                                title: const Text('Renovar mensalidade'),
+                                subtitle: const Text('Inicia novo prazo na assinatura, mesmo sem mudar o valor.'),
+                                value: _renovarMensalidade,
+                                onChanged: (valor) => setState(() => _renovarMensalidade = valor),
+                              ),
+                              SwitchListTile(
+                                title: const Text('Renovar taxa de produtos'),
+                                subtitle: const Text('Inicia novo prazo após a assinatura, mesmo que a taxa permaneça igual.'),
+                                value: _renovarTaxaProdutos,
+                                onChanged: (valor) => setState(() => _renovarTaxaProdutos = valor),
                               ),
                               const SizedBox(height: 16),
                               FilledButton(

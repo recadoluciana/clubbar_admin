@@ -1156,6 +1156,12 @@ class _LeadEstabelecimentoListPageState
                   Text('Mínimo por ingresso: R\$ ${estabelecimento.taxaMinimaIngresso!.toStringAsFixed(2).replaceAll('.', ',')}'),
                 if (estabelecimento.anuidade != null && estabelecimento.mensalidade != null)
                   Text('Anuidade: R\$ ${estabelecimento.anuidade!.toStringAsFixed(2).replaceAll('.', ',')} • mensalidade: R\$ ${estabelecimento.mensalidade!.toStringAsFixed(2).replaceAll('.', ',')}'),
+                for (final prazo in [
+                  ('Anuidade', estabelecimento.prazoAnuidadeMeses),
+                  ('Mensalidade', estabelecimento.prazoMensalidadeMeses),
+                  ('Taxa de produtos', estabelecimento.prazoTaxaProdutosMeses),
+                ])
+                  if (prazo.$2 != null) Text('${prazo.$1}: ${prazo.$2} mês(es) a partir da assinatura'),
               ],
             ),
           ),
