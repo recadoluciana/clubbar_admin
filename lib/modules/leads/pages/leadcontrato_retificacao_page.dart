@@ -12,11 +12,13 @@ import '../repositories/leadparceiro_repository.dart';
 class LeadContratoRetificacaoPage extends StatefulWidget {
   final LeadParceiro lead;
   final LeadEstabelecimento estabelecimento;
+  final LeadParceiroRepository? repository;
 
   const LeadContratoRetificacaoPage({
     super.key,
     required this.lead,
     required this.estabelecimento,
+    this.repository,
   });
 
   @override
@@ -26,7 +28,7 @@ class LeadContratoRetificacaoPage extends StatefulWidget {
 
 class _LeadContratoRetificacaoPageState
     extends State<LeadContratoRetificacaoPage> {
-  final _repo = LeadParceiroRepository();
+  late final LeadParceiroRepository _repo = widget.repository ?? LeadParceiroRepository();
   final _form = GlobalKey<FormState>();
   late final TextEditingController _motivo;
   late final TextEditingController _documento;
