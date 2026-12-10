@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../core/theme/clubbar_colors.dart';
@@ -49,6 +50,9 @@ class _LeadEstabelecimentoFormPageState
   final _minimoIngresso = TextEditingController();
   final _anuidade = TextEditingController();
   final _mensalidade = TextEditingController();
+  final _prazoAnuidade = TextEditingController();
+  final _prazoMensalidade = TextEditingController();
+  final _prazoProdutos = TextEditingController();
 
   List<Map<String, dynamic>> _estados = [];
   List<Map<String, dynamic>> _cidades = [];
@@ -95,6 +99,9 @@ class _LeadEstabelecimentoFormPageState
         '';
     _anuidade.text = estabelecimento.anuidade?.toStringAsFixed(2).replaceAll('.', ',') ?? '';
     _mensalidade.text = estabelecimento.mensalidade?.toStringAsFixed(2).replaceAll('.', ',') ?? '';
+    _prazoAnuidade.text = estabelecimento.prazoAnuidadeMeses?.toString() ?? '';
+    _prazoMensalidade.text = estabelecimento.prazoMensalidadeMeses?.toString() ?? '';
+    _prazoProdutos.text = estabelecimento.prazoTaxaProdutosMeses?.toString() ?? '';
     _tipo = estabelecimento.tipo;
     _tipoVenda = estabelecimento.tipoVenda;
     _cep.addListener(_aoAlterarCep);
@@ -123,6 +130,9 @@ class _LeadEstabelecimentoFormPageState
       _minimoIngresso,
       _anuidade,
       _mensalidade,
+      _prazoAnuidade,
+      _prazoMensalidade,
+      _prazoProdutos,
     ]) {
       controller.dispose();
     }
@@ -278,6 +288,9 @@ class _LeadEstabelecimentoFormPageState
             'vranuidade': _anuidade.text.trim().replaceAll(',', '.'),
           if (_mensalidade.text.trim().isNotEmpty)
             'vrmensalidade': _mensalidade.text.trim().replaceAll(',', '.'),
+          'prazo_anuidade_meses': int.tryParse(_prazoAnuidade.text.trim()),
+          'prazo_mensalidade_meses': int.tryParse(_prazoMensalidade.text.trim()),
+          'prazo_taxa_produtos_meses': int.tryParse(_prazoProdutos.text.trim()),
         },
       );
       if (!mounted) return;
@@ -585,6 +598,25 @@ class _LeadEstabelecimentoFormPageState
                               const SizedBox(height: 12),
                             ],
                             const Text('Zero indica isenção para o valor informado.'),
+                            const SizedBox(height: 12),
+                            const Text('Prazo em meses a partir da assinatura. Deixe em branco para condição sem prazo determinado.'),
+                            for (final campo in [(_prazoAnuidade, 'Prazo da anuidade (meses)'), (_prazoMensalidade, 'Prazo da mensalidade (meses)'), (_prazoProdutos, 'Prazo da taxa de produtos (meses)')]) ...[
+                              const SizedBox(height: 12),
+                              TextFormField(
+                                controller: campo.$1,
+                                keyboardType: TextInputType.number,
+                                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                                decoration: _decoracao(campo.$2, Icons.schedule_outlined),
+                                validator: (texto) {
+                                  final valor = texto?.trim() ?? '';
+                                  if (valor.isEmpty) return null;
+                                  final meses = int.tryParse(valor);
+                                  return meses != null && meses >= 1 && meses <= 1200 ? null : 'Informe de 1 a 1200 meses.';
+                                },
+                              ),
+                            ],
+                            const SizedBox(height: 8),
+                            const Text('Após o prazo, o valor será negociado. As vendas de produtos ficam bloqueadas até um novo acordo para a taxa.'),
                           ],
                         ),
                         const SizedBox(height: 16),
