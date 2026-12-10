@@ -1152,6 +1152,10 @@ class _LeadEstabelecimentoListPageState
                 Text(
                   'Taxas: produtos ${estabelecimento.taxaProdutos.toStringAsFixed(2)}% • ingressos ${estabelecimento.taxaIngressos.toStringAsFixed(2)}%',
                 ),
+                if (estabelecimento.taxaMinimaIngresso != null)
+                  Text('Mínimo por ingresso: R\$ ${estabelecimento.taxaMinimaIngresso!.toStringAsFixed(2).replaceAll('.', ',')}'),
+                if (estabelecimento.anuidade != null && estabelecimento.mensalidade != null)
+                  Text('Anuidade: R\$ ${estabelecimento.anuidade!.toStringAsFixed(2).replaceAll('.', ',')} • mensalidade: R\$ ${estabelecimento.mensalidade!.toStringAsFixed(2).replaceAll('.', ',')}'),
               ],
             ),
           ),
