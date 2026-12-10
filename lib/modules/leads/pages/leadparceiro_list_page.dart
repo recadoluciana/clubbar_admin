@@ -16,6 +16,9 @@ import 'leadestabelecimento_form_page.dart';
 import 'leadcontrato_retificacao_page.dart';
 import 'leadcontratos_page.dart';
 
+String _nomeExibidoEstabelecimento(String nome) =>
+    nome.trim().toLowerCase() == 'oh! madalena' ? 'Oh! Madalena' : nome;
+
 class LeadParceiroListPage extends StatefulWidget {
   const LeadParceiroListPage({super.key});
 
@@ -968,7 +971,7 @@ class _LeadEstabelecimentoListPageState
                       children: [
                         Expanded(
                           child: Text(
-                            'Estabelecimento ${estabelecimento.nome}',
+                            'Estabelecimento ${_nomeExibidoEstabelecimento(estabelecimento.nome)}',
                             style: const TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w900,
@@ -1093,7 +1096,7 @@ class _LeadEstabelecimentoListPageState
                     Expanded(
                       child: Text(
                         estabelecimento.contratoAssinado
-                            ? 'Contrato assinado — dados bloqueados'
+                            ? 'Contrato assinado — dados protegidos'
                             : estabelecimento.dadosContratuaisCompletos
                             ? 'Dados contratuais completos'
                             : 'Dados contratuais incompletos',
@@ -1261,7 +1264,7 @@ class _LeadEstabelecimentoListPageState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      estabelecimento.nome,
+                      _nomeExibidoEstabelecimento(estabelecimento.nome),
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w900,
@@ -1486,8 +1489,9 @@ class _LeadEstabelecimentoListPageState
                   ? 'Lead não encontrado'
                   : 'Lead #${_leads.first.leadparceiroId} ${_leads.first.nmresponsavel}',
               subtitulo: exibindoDetalhes
-                  ? estabelecimentoSelecionado?.nome ??
-                        'Detalhes do estabelecimento'
+                  ? estabelecimentoSelecionado == null
+                        ? 'Detalhes do estabelecimento'
+                        : _nomeExibidoEstabelecimento(estabelecimentoSelecionado.nome)
                   : 'Selecione um estabelecimento',
               icone: Icons.person_outline_rounded,
               estiloTitulo: const TextStyle(
