@@ -616,7 +616,7 @@ class _LeadEstabelecimentoFormPageState
                               ),
                             ],
                             const SizedBox(height: 8),
-                            const Text('Após o prazo, o valor será negociado. As vendas de produtos ficam bloqueadas até um novo acordo para a taxa.'),
+                            const Text('Após o prazo, o valor será negociado entre as partes.'),
                           ],
                         ),
                         const SizedBox(height: 16),
