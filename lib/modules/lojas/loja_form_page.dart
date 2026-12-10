@@ -723,8 +723,18 @@ class _LojaFormPageState extends State<LojaFormPage> {
                             },
                           ),
                           const SizedBox(height: 10),
+                          for (final item in [
+                            ('Mínimo por ingresso', widget.loja?.vrtaxaminimaingresso),
+                            ('Anuidade', widget.loja?.vranuidade),
+                            ('Mensalidade', widget.loja?.vrmensalidade),
+                          ])
+                            if (item.$2 != null)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 6),
+                                child: Text('${item.$1}: R\$ ${item.$2!.toStringAsFixed(2).replaceAll('.', ',')}'),
+                              ),
                           Text(
-                            'As duas taxas possuem valor padrão de 5,00%.',
+                            'As condições seguem o contrato do estabelecimento.',
                             style: TextStyle(
                               color: Colors.grey.shade700,
                               fontSize: 13,

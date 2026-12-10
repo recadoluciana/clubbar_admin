@@ -14,6 +14,9 @@ class Loja {
 
   final double vrtaxaprod;
   final double vrtaxaing;
+  final double? vrtaxaminimaingresso;
+  final double? vranuidade;
+  final double? vrmensalidade;
   final String? dsestiloloja;
 
   Loja({
@@ -30,6 +33,9 @@ class Loja {
     this.dsinstaloja,
     this.vrtaxaprod = 3.0,
     this.vrtaxaing = 10.0,
+    this.vrtaxaminimaingresso,
+    this.vranuidade,
+    this.vrmensalidade,
     this.dsestiloloja,
   });
 
@@ -48,6 +54,9 @@ class Loja {
       dsinstaloja: json['dsinstaloja']?.toString(),
       vrtaxaprod: (json['vrtaxaprod'] ?? 3).toDouble(),
       vrtaxaing: (json['vrtaxaing'] ?? 10).toDouble(),
+      vrtaxaminimaingresso: (json['vrtaxaminimaingresso'] as num?)?.toDouble(),
+      vranuidade: (json['vranuidade'] as num?)?.toDouble(),
+      vrmensalidade: (json['vrmensalidade'] as num?)?.toDouble(),
       dsestiloloja: json['dsestiloloja']?.toString(),
     );
   }

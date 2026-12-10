@@ -48,6 +48,12 @@ class _State extends State<TaxaPadraoAdminPage> {
     final m = TextEditingController(
       text: '${item?['vrtaxaminimaingresso'] ?? 2.99}'.replaceAll('.', ','),
     );
+    final anuidade = TextEditingController(
+      text: '${item?['vranuidade'] ?? 0}'.replaceAll('.', ','),
+    );
+    final mensalidade = TextEditingController(
+      text: '${item?['vrmensalidade'] ?? 0}'.replaceAll('.', ','),
+    );
     final key = GlobalKey<FormState>();
     final ok = await showDialog<bool>(
       context: context,
@@ -59,7 +65,7 @@ class _State extends State<TaxaPadraoAdminPage> {
         ),
         content: Form(
           key: key,
-          child: Column(
+          child: SingleChildScrollView(child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               campo(p, 'Taxa de produtos (%)'),
@@ -67,8 +73,14 @@ class _State extends State<TaxaPadraoAdminPage> {
               campo(i, 'Taxa de ingressos (%)'),
               const SizedBox(height: 12),
               campo(m, 'Valor mínimo por ingresso (R\$)'),
+              const SizedBox(height: 12),
+              campo(anuidade, 'Anuidade (R\$)'),
+              const SizedBox(height: 12),
+              campo(mensalidade, 'Mensalidade (R\$)'),
+              const SizedBox(height: 8),
+              const Text('Informe zero quando o valor for isento.'),
             ],
-          ),
+          )),
         ),
         actions: [
           TextButton(
@@ -92,6 +104,8 @@ class _State extends State<TaxaPadraoAdminPage> {
       'pctaxaproduto': n(p),
       'pctaxaingresso': n(i),
       'vrtaxaminimaingresso': n(m),
+      'vranuidade': n(anuidade),
+      'vrmensalidade': n(mensalidade),
     };
     try {
       if (item == null) {
@@ -166,7 +180,8 @@ class _State extends State<TaxaPadraoAdminPage> {
                         title: Text('Versão ${e['nrversao']}'),
                         subtitle: Text(
                           'Produtos: ${e['pctaxaproduto']}%  •  Ingressos: ${e['pctaxaingresso']}% '
-                          'ou mínimo R\$ ${e['vrtaxaminimaingresso']} por ingresso\n${e['sittaxapadrao']}',
+                          'ou mínimo R\$ ${e['vrtaxaminimaingresso']} por ingresso\n'
+                          'Anuidade: R\$ ${e['vranuidade'] ?? 0} • Mensalidade: R\$ ${e['vrmensalidade'] ?? 0}\n${e['sittaxapadrao']}',
                         ),
                         isThreeLine: true,
                         trailing: rascunho

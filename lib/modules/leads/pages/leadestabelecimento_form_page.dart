@@ -47,6 +47,8 @@ class _LeadEstabelecimentoFormPageState
   final _taxaProdutos = TextEditingController();
   final _taxaIngressos = TextEditingController();
   final _minimoIngresso = TextEditingController();
+  final _anuidade = TextEditingController();
+  final _mensalidade = TextEditingController();
 
   List<Map<String, dynamic>> _estados = [];
   List<Map<String, dynamic>> _cidades = [];
@@ -91,6 +93,8 @@ class _LeadEstabelecimentoFormPageState
             ?.toStringAsFixed(2)
             .replaceAll('.', ',') ??
         '';
+    _anuidade.text = estabelecimento.anuidade?.toStringAsFixed(2).replaceAll('.', ',') ?? '';
+    _mensalidade.text = estabelecimento.mensalidade?.toStringAsFixed(2).replaceAll('.', ',') ?? '';
     _tipo = estabelecimento.tipo;
     _tipoVenda = estabelecimento.tipoVenda;
     _cep.addListener(_aoAlterarCep);
@@ -117,6 +121,8 @@ class _LeadEstabelecimentoFormPageState
       _taxaProdutos,
       _taxaIngressos,
       _minimoIngresso,
+      _anuidade,
+      _mensalidade,
     ]) {
       controller.dispose();
     }
@@ -268,6 +274,10 @@ class _LeadEstabelecimentoFormPageState
           if (_minimoIngresso.text.trim().isNotEmpty)
             'vrtaxaminimaingresso':
                 _minimoIngresso.text.trim().replaceAll(',', '.'),
+          if (_anuidade.text.trim().isNotEmpty)
+            'vranuidade': _anuidade.text.trim().replaceAll(',', '.'),
+          if (_mensalidade.text.trim().isNotEmpty)
+            'vrmensalidade': _mensalidade.text.trim().replaceAll(',', '.'),
         },
       );
       if (!mounted) return;
@@ -559,6 +569,22 @@ class _LeadEstabelecimentoFormPageState
                                     : 'Informe um valor em reais com até duas casas decimais.';
                               },
                             ),
+                            const SizedBox(height: 12),
+                            for (final campo in [(_anuidade, 'Anuidade (R\$)'), (_mensalidade, 'Mensalidade (R\$)')]) ...[
+                              TextFormField(
+                                controller: campo.$1,
+                                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                                decoration: _decoracao(campo.$2, Icons.payments_outlined),
+                                validator: (texto) {
+                                  final valor = texto?.trim() ?? '';
+                                  if (valor.isEmpty) return null;
+                                  return RegExp(r'^[0-9]{1,8}([.,][0-9]{1,2})?$').hasMatch(valor)
+                                      ? null : 'Informe um valor em reais com até duas casas decimais.';
+                                },
+                              ),
+                              const SizedBox(height: 12),
+                            ],
+                            const Text('Zero indica isenção para o valor informado.'),
                           ],
                         ),
                         const SizedBox(height: 16),
