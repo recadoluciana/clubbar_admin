@@ -59,7 +59,7 @@ class _LeadParceiroConverterPageState extends State<LeadParceiroConverterPage> {
       setState(() {
         _contrato = contrato;
         _carregandoContrato = false;
-        if (contrato == null) _erroContrato = 'Contrato aceito não encontrado.';
+        if (contrato == null) _erroContrato = 'Pré-contrato aceito não encontrado.';
         if (contrato != null) {
           _taxaProdutos.text = _formatarTaxaContrato(contrato['vrtaxaprod']);
           _taxaIngressos.text = _formatarTaxaContrato(contrato['vrtaxaing']);
@@ -111,7 +111,7 @@ class _LeadParceiroConverterPageState extends State<LeadParceiroConverterPage> {
     if (_contrato == null) {
       AppSnackBar.aviso(
         context,
-        'Carregue um contrato aceito antes de converter.',
+        'Carregue um pré-contrato aceito antes de converter.',
       );
       return;
     }
@@ -307,7 +307,7 @@ class _LeadParceiroConverterPageState extends State<LeadParceiroConverterPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Text(
-                                  'Dados cadastrais do contrato',
+                                  'Dados cadastrais do pré-contrato',
                                   style: TextStyle(fontWeight: FontWeight.bold),
                                 ),
                                 const SizedBox(height: 10),

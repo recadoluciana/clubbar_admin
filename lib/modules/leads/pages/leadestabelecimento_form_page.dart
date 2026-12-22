@@ -356,7 +356,7 @@ class _LeadEstabelecimentoFormPageState
           ClubbarPageHeader(
             titulo: 'Lead: ${widget.lead.nmresponsavel}',
             subtitulo:
-                'Estabelecimento: ${widget.estabelecimento.nome}\nDados para o contrato',
+                'Estabelecimento: ${widget.estabelecimento.nome}\nDados para o pré-contrato',
             mostrarIcone: false,
             estiloTitulo: const TextStyle(color: ClubbarColors.info),
             mostrarDadosSessao: false,
@@ -506,7 +506,7 @@ class _LeadEstabelecimentoFormPageState
                           icone: Icons.percent_rounded,
                           children: [
                             const Text(
-                              'Estas taxas serão usadas no contrato enquanto ele ainda não tiver sido assinado.',
+                              'Estas taxas serão usadas no pré-contrato enquanto ele ainda não tiver sido assinado.',
                               style: TextStyle(
                                 color: ClubbarColors.textoSecundario,
                               ),
@@ -599,7 +599,7 @@ class _LeadEstabelecimentoFormPageState
                             ],
                             const Text('Zero indica isenção para o valor informado.'),
                             const SizedBox(height: 12),
-                            const Text('Prazo em meses a partir da assinatura. Deixe em branco para condição sem prazo determinado.'),
+                            const Text('Prazo em meses a partir da contratação ou do início da operação, o que ocorrer antes. Deixe em branco para uma condição sem prazo determinado.'),
                             for (final campo in [(_prazoAnuidade, 'Prazo da anuidade (meses)'), (_prazoMensalidade, 'Prazo da mensalidade (meses)'), (_prazoProdutos, 'Prazo da taxa de produtos (meses)')]) ...[
                               const SizedBox(height: 12),
                               TextFormField(

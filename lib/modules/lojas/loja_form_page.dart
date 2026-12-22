@@ -734,7 +734,7 @@ class _LojaFormPageState extends State<LojaFormPage> {
                                 child: Text('${item.$1}: R\$ ${item.$2!.toStringAsFixed(2).replaceAll('.', ',')}'),
                               ),
                           Text(
-                            'As condições seguem o contrato do estabelecimento.',
+                            'As condições seguem o pré-contrato do estabelecimento.',
                             style: TextStyle(
                               color: Colors.grey.shade700,
                               fontSize: 13,
