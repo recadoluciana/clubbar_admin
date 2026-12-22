@@ -50,7 +50,7 @@ class _ContratoPadraoPageState extends State<ContratoPadraoPage> {
         const SizedBox(height: 12),
         const Align(alignment: Alignment.centerLeft, child: Text('Mantenha os marcadores entre {{ }} para preencher automaticamente os dados do parceiro.', style: TextStyle(fontWeight: FontWeight.w600))),
         const SizedBox(height: 8),
-        TextFormField(controller: conteudo, minLines: 18, maxLines: 26, decoration: const InputDecoration(labelText: 'Conteúdo do contrato *', alignLabelWithHint: true, border: OutlineInputBorder()), validator: (v) => v == null || v.trim().length < 100 ? 'O contrato precisa ter conteúdo completo' : null),
+        TextFormField(controller: conteudo, minLines: 18, maxLines: 26, decoration: const InputDecoration(labelText: 'Conteúdo do pré-contrato *', alignLabelWithHint: true, border: OutlineInputBorder()), validator: (v) => v == null || v.trim().length < 100 ? 'O pré-contrato precisa ter conteúdo completo' : null),
       ])))),
       actions: [TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')), FilledButton.icon(onPressed: () { if (form.currentState!.validate()) Navigator.pop(context, true); }, icon: const Icon(Icons.publish_rounded), label: const Text('Publicar'))],
     ));
@@ -68,7 +68,7 @@ class _ContratoPadraoPageState extends State<ContratoPadraoPage> {
     appBar: const ClubbarAppBar(mostrarVoltar: true),
     floatingActionButton: FloatingActionButton.extended(onPressed: _novaVersao, icon: const Icon(Icons.add_rounded), label: const Text('Nova versão')),
     body: Column(children: [
-      ClubbarPageHeader(titulo: 'Contrato padrão', subtitulo: 'Versões do contrato de parceria Clubbar', mostrarDadosSessao: false, trailing: IconButton(onPressed: _carregar, icon: const Icon(Icons.refresh_rounded))),
+      ClubbarPageHeader(titulo: 'Pré-contrato padrão', subtitulo: 'Versões do pré-contrato de parceria Clubbar', mostrarDadosSessao: false, trailing: IconButton(onPressed: _carregar, icon: const Icon(Icons.refresh_rounded))),
       Expanded(child: _carregando ? const Center(child: CircularProgressIndicator()) : RefreshIndicator(onRefresh: _carregar, child: ListView.separated(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 90), itemCount: _itens.length,
         separatorBuilder: (_, _) => const SizedBox(height: 10),

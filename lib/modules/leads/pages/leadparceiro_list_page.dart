@@ -568,7 +568,7 @@ class _LeadEstabelecimentoListPageState
     if (estabelecimento.contratoAssinado) {
       AppSnackBar.erro(
         context,
-        'O contrato já foi assinado. Os dados contratuais estão bloqueados.',
+        'O pré-contrato já foi assinado. Os dados contratuais estão bloqueados.',
       );
       return;
     }
@@ -609,7 +609,7 @@ class _LeadEstabelecimentoListPageState
               Text('Documento atual: ${ClubbarFormatters.cpfCnpj(atual)}'),
               const SizedBox(height: 12),
               const Text(
-                'Confirme o novo documento e o nome do titular por um meio confiável. A correção altera o lead e a loja; contratos assinados e o titular financeiro permanecem inalterados.',
+                'Confirme o novo documento e o nome do titular por um meio confiável. A correção altera o lead e a loja; pré-contratos assinados e o titular financeiro permanecem inalterados.',
               ),
               TextField(
                 controller: novo,
@@ -1096,7 +1096,7 @@ class _LeadEstabelecimentoListPageState
                     Expanded(
                       child: Text(
                         estabelecimento.contratoAssinado
-                            ? 'Contrato assinado — dados protegidos'
+                            ? 'Pré-contrato assinado — dados protegidos'
                             : estabelecimento.dadosContratuaisCompletos
                             ? 'Dados contratuais completos'
                             : 'Dados contratuais incompletos',
@@ -1119,8 +1119,8 @@ class _LeadEstabelecimentoListPageState
                     else
                       IconButton(
                         tooltip: estabelecimento.dadosContratuaisCompletos
-                            ? 'Editar dados do contrato'
-                            : 'Completar dados para contrato',
+                            ? 'Editar dados do pré-contrato'
+                            : 'Completar dados para pré-contrato',
                         onPressed: () =>
                             _editarDadosContratuais(lead, estabelecimento),
                         icon: const Icon(Icons.edit_rounded),
@@ -1159,12 +1159,31 @@ class _LeadEstabelecimentoListPageState
                   Text('Mínimo por ingresso: R\$ ${estabelecimento.taxaMinimaIngresso!.toStringAsFixed(2).replaceAll('.', ',')}'),
                 if (estabelecimento.anuidade != null && estabelecimento.mensalidade != null)
                   Text('Anuidade: R\$ ${estabelecimento.anuidade!.toStringAsFixed(2).replaceAll('.', ',')} • mensalidade: R\$ ${estabelecimento.mensalidade!.toStringAsFixed(2).replaceAll('.', ',')}'),
-                for (final prazo in [
-                  ('Anuidade', estabelecimento.prazoAnuidadeMeses),
-                  ('Mensalidade', estabelecimento.prazoMensalidadeMeses),
-                  ('Taxa de produtos', estabelecimento.prazoTaxaProdutosMeses),
-                ])
-                  if (prazo.$2 != null) Text('${prazo.$1}: ${prazo.$2} mês(es) a partir da assinatura'),
+                if (estabelecimento.prazoAnuidadeMeses case final meses?)
+                  Text('Prazo da anuidade: $meses ${meses == 1 ? 'mês' : 'meses'}.'),
+                if (estabelecimento.condicoesPosteriores.isEmpty)
+                  for (final prazo in [
+                    ('Mensalidade', estabelecimento.prazoMensalidadeMeses),
+                    ('Taxa de produtos', estabelecimento.prazoTaxaProdutosMeses),
+                  ])
+                    if (prazo.$2 case final meses?)
+                      Text('Prazo de ${prazo.$1.toLowerCase()}: $meses ${meses == 1 ? 'mês' : 'meses'}.'),
+                if (estabelecimento.inicioOperacao case final inicio?)
+                  Text('Início de operação: ${_formatarData(inicio).split(' ').first}')
+                else
+                  const Text('Início de operação: primeira venda paga a confirmar'),
+                if (estabelecimento.condicoesPosteriores.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  if (estabelecimento.condicoesPosterioresPropostas)
+                    const Text(
+                      'Condições propostas para o próximo pré-contrato',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  for (final condicao in estabelecimento.condicoesPosteriores)
+                    Text(condicao),
+                  if (estabelecimento.regraInicioPrazos case final regra?)
+                    Text(regra),
+                ],
               ],
             ),
           ),
@@ -1177,7 +1196,7 @@ class _LeadEstabelecimentoListPageState
               child: OutlinedButton.icon(
                 onPressed: () => _abrirContratos(lead, estabelecimento),
                 icon: const Icon(Icons.folder_copy_outlined),
-                label: const Text('Consultar contrato'),
+                label: const Text('Consultar pré-contrato'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: ClubbarColors.sucesso,
                   backgroundColor: ClubbarColors.sucessoClaro,

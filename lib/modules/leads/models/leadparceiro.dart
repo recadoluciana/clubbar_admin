@@ -27,6 +27,10 @@ class LeadEstabelecimento {
   final int? prazoMensalidadeMeses;
   final int? prazoTaxaProdutosMeses;
   final bool contratoAssinado;
+  final DateTime? inicioOperacao;
+  final String? regraInicioPrazos;
+  final List<String> condicoesPosteriores;
+  final bool condicoesPosterioresPropostas;
   final bool documentoConferido;
   final String? nomeTitularConferido;
 
@@ -59,6 +63,10 @@ class LeadEstabelecimento {
     this.prazoMensalidadeMeses,
     this.prazoTaxaProdutosMeses,
     required this.contratoAssinado,
+    this.inicioOperacao,
+    this.regraInicioPrazos,
+    this.condicoesPosteriores = const [],
+    this.condicoesPosterioresPropostas = false,
     required this.documentoConferido,
     required this.nomeTitularConferido,
   });
@@ -107,6 +115,12 @@ class LeadEstabelecimento {
     prazoMensalidadeMeses: int.tryParse(json['prazo_mensalidade_meses']?.toString() ?? ''),
     prazoTaxaProdutosMeses: int.tryParse(json['prazo_taxa_produtos_meses']?.toString() ?? ''),
     contratoAssinado: json['contrato_assinado'] == true,
+    inicioOperacao: DateTime.tryParse(json['inicio_operacao']?.toString() ?? ''),
+    regraInicioPrazos: json['regra_inicio_prazos']?.toString(),
+    condicoesPosteriores:
+        (json['condicoes_posteriores'] as List?)?.whereType<String>().toList() ??
+        const [],
+    condicoesPosterioresPropostas: json['condicoes_posteriores_propostas'] == true,
     documentoConferido: json['documento_conferido'] == true,
     nomeTitularConferido: json['nome_titular_conferido']?.toString(),
   );

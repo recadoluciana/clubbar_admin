@@ -297,7 +297,7 @@ class _LeadContratoRetificacaoPageState
       builder: (ctx) => AlertDialog(
         title: const Text('Cancelar retificação pendente?'),
         content: const Text(
-          'O contrato original e as retificações já assinadas serão preservados.',
+          'O pré-contrato original e as retificações já assinadas serão preservados.',
         ),
         actions: [
           TextButton(
@@ -360,7 +360,7 @@ class _LeadContratoRetificacaoPageState
         children: [
           ClubbarPageHeader(
             titulo: widget.estabelecimento.nome,
-            subtitulo: 'Retificação de contrato',
+            subtitulo: 'Retificação de pré-contrato',
           ),
           Expanded(
             child: _carregando
@@ -371,7 +371,7 @@ class _LeadContratoRetificacaoPageState
                     padding: const EdgeInsets.all(16),
                     children: [
                       const Text(
-                        'O contrato assinado permanece intacto. O lead deverá ler e assinar o novo termo. As correções passam a valer após o aceite.',
+                        'O pré-contrato assinado permanece intacto. O lead deverá ler e assinar o novo termo. As correções passam a valer após o aceite.',
                         style: TextStyle(fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 14),
@@ -381,7 +381,7 @@ class _LeadContratoRetificacaoPageState
                             title: Text(
                               c['tipoinstrumento'] == 'RETIFICACAO'
                                   ? 'Retificação nº ${c['nrretificacao']}'
-                                  : 'Contrato original • versão ${c['versao']}',
+                                  : 'Pré-contrato original • versão ${c['versao']}',
                             ),
                             subtitle: Text(
                               'Situação: ${c['status']} • Nº ${c['leadestabelecimentocontrato_id']}',
@@ -420,7 +420,7 @@ class _LeadContratoRetificacaoPageState
                         const Padding(
                           padding: EdgeInsets.all(12),
                           child: Text(
-                            'É necessário um contrato original aceito antes de emitir uma retificação.',
+                            'É necessário um pré-contrato original aceito antes de emitir uma retificação.',
                           ),
                         ),
                       if (temOriginal && pendente != null)
@@ -464,7 +464,7 @@ class _LeadContratoRetificacaoPageState
                                   labelText: 'CPF/CNPJ do contratante',
                                   helperText: _corrigirDocumento
                                       ? 'Informe o documento corrigido.'
-                                      : 'Documento do contrato • somente consulta',
+                                      : 'Documento do pré-contrato • somente consulta',
                                   suffixIcon: Icon(
                                     _corrigirDocumento
                                         ? Icons.edit_outlined

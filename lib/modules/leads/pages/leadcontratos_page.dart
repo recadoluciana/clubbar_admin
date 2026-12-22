@@ -73,7 +73,7 @@ class _LeadContratosPageState extends State<LeadContratosPage> {
     if (item['tipoinstrumento'] == 'RETIFICACAO') {
       return 'Retificação nº ${item['nrretificacao']}';
     }
-    return 'Contrato original • versão ${item['versao']}';
+    return 'Pré-contrato original • versão ${item['versao']}';
   }
 
   String _data(dynamic valor) {
@@ -242,7 +242,7 @@ class _LeadContratosPageState extends State<LeadContratosPage> {
         children: [
           ClubbarPageHeader(
             titulo: widget.estabelecimento.nome,
-            subtitulo: 'Contratos e retificações',
+            subtitulo: 'Pré-contratos e retificações',
           ),
           Expanded(
             child: _carregando
@@ -267,7 +267,7 @@ class _LeadContratosPageState extends State<LeadContratosPage> {
                         ),
                         const SizedBox(height: 5),
                         const Text(
-                          'O contrato original e todas as retificações assinadas permanecem disponíveis para consulta.',
+                          'O pré-contrato original e todas as retificações assinadas permanecem disponíveis para consulta.',
                           style: TextStyle(
                             color: ClubbarColors.textoSecundario,
                           ),

@@ -437,7 +437,7 @@ class _SuperAdminDashboardPageState extends State<SuperAdminDashboardPage> {
                         ),
                         _badgeStatusEstabelecimento(
                           'ACEITOU_PARCERIA',
-                          'assinaram contrato',
+                          'assinaram pré-contrato',
                           Colors.teal.shade700,
                         ),
                         _badgeStatusEstabelecimento(
@@ -562,7 +562,7 @@ class _SuperAdminDashboardPageState extends State<SuperAdminDashboardPage> {
                 onTap: _abrirDuvidasCora,
               ),
               _cardIndicador(
-                titulo: 'Contrato padrão',
+                titulo: 'Pré-contrato padrão',
                 valor: 'Versões e condições comerciais',
                 icone: Icons.description_rounded,
                 onTap: _abrirContratoPadrao,

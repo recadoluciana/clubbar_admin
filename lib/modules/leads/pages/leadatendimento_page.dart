@@ -293,7 +293,7 @@ class _LeadAtendimentoPageState extends State<LeadAtendimentoPage> {
                       ),
                       DropdownMenuItem(
                         value: 'CONTRATO',
-                        child: Text('Contrato'),
+                        child: Text('Pré-contrato'),
                       ),
                       DropdownMenuItem(value: 'VIDEO', child: Text('Vídeo')),
                       DropdownMenuItem(value: 'OUTRO', child: Text('Outro')),
