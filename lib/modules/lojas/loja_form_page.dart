@@ -374,8 +374,6 @@ class _LojaFormPageState extends State<LojaFormPage> {
           editando ? 'Editar estabelecimento' : 'Novo estabelecimento',
         ),
         centerTitle: true,
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
       ),
       body: SafeArea(
         child: Center(

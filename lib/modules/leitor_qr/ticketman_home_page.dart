@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../leitor_qr/leitor_qr_retirada_ingresso.dart';
 import '../auth/login_page.dart';
 import '../../core/services/storage_service.dart';
+import '../../core/widgets/clubbar_app_bar.dart';
 
 class TicketmanHomePage extends StatefulWidget {
   const TicketmanHomePage({super.key});
@@ -62,13 +63,9 @@ class _TicketmanHomePageState extends State<TicketmanHomePage> {
     return Scaffold(
       backgroundColor: Colors.white,
 
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        centerTitle: true,
-
-        title: Image.asset('assets/images/logo.png', height: 45),
-
+      appBar: ClubbarAppBar(
+        mostrarVoltar: Navigator.canPop(context),
+        logoPath: 'assets/images/logo.png',
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),

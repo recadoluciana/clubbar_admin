@@ -974,8 +974,6 @@ class _LeitorQrRetiradaScreenState extends State<LeitorQrRetiradaScreen> {
           'Leitor de retirada',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
         centerTitle: true,
         actions: [
           if (lendoQr)
