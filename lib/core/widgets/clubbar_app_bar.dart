@@ -24,8 +24,6 @@ class ClubbarAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: Colors.black,
-      foregroundColor: Colors.white,
       elevation: 0,
       centerTitle: true,
       toolbarHeight: 60,
@@ -48,16 +46,16 @@ class ClubbarAppBar extends StatelessWidget implements PreferredSizeWidget {
         bottom: false,
         child: IgnorePointer(
           child: Center(
-            child: Transform.scale(
-              scale: 1.15,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
               child: Image.asset(
                 logoPath,
-                height: 52,
+                height: 44,
                 fit: BoxFit.contain,
                 errorBuilder: (_, _, _) => const Text(
                   'CLUBBAR',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: Colors.black,
                     fontSize: 22,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 1.2,

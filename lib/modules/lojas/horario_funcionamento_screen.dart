@@ -177,8 +177,6 @@ class _HorarioFuncionamentoScreenState
     return Scaffold(
       backgroundColor: _fundo,
       appBar: AppBar(
-        backgroundColor: _fundo,
-        foregroundColor: Colors.white,
         elevation: 0,
         title: const Text('Horário de funcionamento'),
       ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/services/app_exit_service.dart';
 import '../../core/services/auth_service.dart';
 import '../../core/services/storage_service.dart';
+import '../../core/widgets/clubbar_app_bar.dart';
 import '../superadmin/superadmin_dashboard_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -80,13 +81,9 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        centerTitle: true,
-
-        title: Image.asset('assets/images/logo.png', height: 45),
-
+      appBar: ClubbarAppBar(
+        mostrarVoltar: Navigator.canPop(context),
+        logoPath: 'assets/images/logo.png',
         actions: [
           IconButton(
             icon: const Icon(Icons.close_rounded),

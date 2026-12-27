@@ -321,8 +321,6 @@ class _LeitorQrRetiradaIngressoScreenState
       backgroundColor: Colors.black,
       appBar: AppBar(
         title: const Text('Leitor de ingresso'),
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
         actions: [
           if (lendoQr)
             IconButton(
