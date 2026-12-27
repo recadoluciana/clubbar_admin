@@ -934,7 +934,7 @@ class _UsuariosAdminPageState extends State<UsuariosAdminPage> {
           padding: const EdgeInsets.all(16),
           child: _CampoBusca(
             controller: _busca,
-            dica: 'Buscar usuário, e-mail, cargo ou estabelecimento',
+            dica: 'Buscar usuário, acesso, cargo ou estabelecimento',
             onChanged: (_) => setState(() {}),
             comBorda: true,
           ),
@@ -961,7 +961,7 @@ class _UsuariosAdminPageState extends State<UsuariosAdminPage> {
                               ),
                               const SizedBox(height: 10),
                               Text(
-                                _texto(item['emailuser']),
+                                _texto(item['identificacao'] ?? item['emailuser']),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w700,
                                 ),

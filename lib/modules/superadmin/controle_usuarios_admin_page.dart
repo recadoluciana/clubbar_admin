@@ -112,7 +112,7 @@ class _ControleUsuariosAdminPageState extends State<ControleUsuariosAdminPage> {
       if (!mounted) return;
       await _mostrarSenhaGerada(
         nome: _texto(resposta['nmusuario'], padrao: nome),
-        email: _texto(resposta['emailuser']),
+        acesso: _texto(resposta['identificacao'] ?? resposta['emailuser']),
         senha: _texto(resposta['senha_temporaria']),
       );
     } catch (e) {
@@ -126,7 +126,7 @@ class _ControleUsuariosAdminPageState extends State<ControleUsuariosAdminPage> {
 
   Future<void> _mostrarSenhaGerada({
     required String nome,
-    required String email,
+    required String acesso,
     required String senha,
   }) async {
     await showDialog<void>(
@@ -145,12 +145,12 @@ class _ControleUsuariosAdminPageState extends State<ControleUsuariosAdminPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Envie esta senha para $nome acessar o Clubbar Partner ou o QR Code.',
+              'Envie esta senha para $nome acessar o Clubbar Partner ou o Clubbar X.',
             ),
-            if (email.isNotEmpty) ...[
+            if (acesso.isNotEmpty) ...[
               const SizedBox(height: 6),
               Text(
-                email,
+                acesso,
                 style: const TextStyle(color: ClubbarColors.textoSecundario),
               ),
             ],
@@ -265,8 +265,8 @@ class _ControleUsuariosAdminPageState extends State<ControleUsuariosAdminPage> {
                     const SizedBox(height: 3),
                     Text(
                       _texto(
-                        usuario['emailuser'],
-                        padrao: 'E-mail não informado',
+                        usuario['identificacao'] ?? usuario['emailuser'],
+                        padrao: 'Acesso não informado',
                       ),
                     ),
                   ],
