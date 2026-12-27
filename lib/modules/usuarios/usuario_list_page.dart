@@ -166,7 +166,7 @@ class _UsuarioListPageState extends State<UsuarioListPage> {
     return usuarios.where((usuario) {
       return usuario.usuarioId.toString().contains(busca) ||
           usuario.nmusuario.toLowerCase().contains(busca) ||
-          usuario.emailuser.toLowerCase().contains(busca) ||
+          usuario.acesso.toLowerCase().contains(busca) ||
           usuario.dscargo.toLowerCase().contains(busca) ||
           _nomeCargo(usuario.dscargo).toLowerCase().contains(busca) ||
           (usuario.situsuario ?? '').toLowerCase().contains(busca) ||
@@ -327,7 +327,7 @@ class _UsuarioListPageState extends State<UsuarioListPage> {
       controller: _buscaController,
       onChanged: _filtrar,
       decoration: InputDecoration(
-        hintText: 'Buscar por nome, e-mail, cargo ou estabelecimento',
+        hintText: 'Buscar por nome, acesso, cargo ou estabelecimento',
         prefixIcon: const Icon(Icons.search_rounded),
         suffixIcon: _buscaController.text.isNotEmpty
             ? IconButton(
@@ -474,7 +474,7 @@ class _UsuarioListPageState extends State<UsuarioListPage> {
                     const SizedBox(height: 7),
 
                     Text(
-                      usuario.emailuser,
+                      usuario.acesso,
                       style: const TextStyle(
                         fontSize: 13,
                         color: ClubbarColors.textoSecundario,

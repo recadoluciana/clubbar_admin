@@ -138,6 +138,7 @@ class _LeadParceiroConverterPageState extends State<LeadParceiroConverterPage> {
         taxaIngressos: ingressos,
       );
       if (!mounted) return;
+      setState(() => _convertendo = false);
       final convite = resultado['superadmin']?['convite_enviado'] == true;
       final criouUsuario = resultado['superadmin']?['senha_inicial'] != null;
       AppSnackBar.sucesso(
@@ -148,6 +149,14 @@ class _LeadParceiroConverterPageState extends State<LeadParceiroConverterPage> {
             ? 'Parceiro criado e convite enviado por e-mail.'
             : 'Parceiro criado. O convite não pôde ser enviado; informe a senha inicial ao responsável.',
       );
+      final acessos = (resultado['usuarios_operacionais'] as List? ?? const [])
+          .whereType<Map>()
+          .where((usuario) => usuario['identificacao'] != null)
+          .toList();
+      if (acessos.isNotEmpty) {
+        await _mostrarAcessosOperacionais(acessos);
+      }
+      if (!mounted) return;
       Navigator.pop(context, true);
     } catch (e) {
       if (mounted) {
@@ -158,8 +167,42 @@ class _LeadParceiroConverterPageState extends State<LeadParceiroConverterPage> {
         AppSnackBar.erro(context, mensagem);
       }
     } finally {
-      if (mounted) setState(() => _convertendo = false);
+      if (mounted && _convertendo) setState(() => _convertendo = false);
     }
+  }
+
+  Future<void> _mostrarAcessosOperacionais(List<Map> acessos) {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: const Text('Acessos do Clubbar X'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Copie as senhas iniciais antes de fechar.'),
+              for (final usuario in acessos)
+                Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: SelectableText(
+                    '${usuario['nome']}\n'
+                    'Identificação: ${usuario['identificacao']}\n'
+                    'Senha inicial: ${usuario['senha_inicial']}',
+                  ),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Concluído'),
+          ),
+        ],
+      ),
+    );
   }
 
   InputDecoration _decoracao(String label, IconData icon, {String? suffix}) =>
