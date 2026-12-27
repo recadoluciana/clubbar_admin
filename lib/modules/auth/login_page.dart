@@ -83,7 +83,6 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
       appBar: ClubbarAppBar(
         mostrarVoltar: Navigator.canPop(context),
-        logoPath: 'assets/images/logo.png',
         actions: [
           IconButton(
             icon: const Icon(Icons.close_rounded),

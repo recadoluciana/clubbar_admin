@@ -5,7 +5,6 @@ class ClubbarAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool mostrarSair;
   final VoidCallback? onVoltar;
   final VoidCallback? onSair;
-  final String logoPath;
   final List<Widget>? actions;
 
   const ClubbarAppBar({
@@ -14,7 +13,6 @@ class ClubbarAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.mostrarSair = false,
     this.onVoltar,
     this.onSair,
-    this.logoPath = 'assets/images/clubbar_admin_topbar.png',
     this.actions,
   });
 
@@ -42,27 +40,20 @@ class ClubbarAppBar extends StatelessWidget implements PreferredSizeWidget {
             )
           : null,
 
-      flexibleSpace: SafeArea(
-        bottom: false,
-        child: IgnorePointer(
-          child: Center(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.asset(
-                logoPath,
-                height: 44,
-                fit: BoxFit.contain,
-                errorBuilder: (_, _, _) => const Text(
-                  'CLUBBAR',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 1.2,
-                  ),
-                ),
-              ),
-            ),
+      title: Image.asset(
+        'assets/images/clubbar_admin_topbar.png',
+        width: 156,
+        height: 50,
+        fit: BoxFit.fitWidth,
+        alignment: const Alignment(0, 0.15),
+        semanticLabel: 'Clubbar Admin',
+        errorBuilder: (_, _, _) => const Text(
+          'CLUBBAR',
+          style: TextStyle(
+            color: Colors.black,
+            fontSize: 22,
+            fontWeight: FontWeight.w900,
+            letterSpacing: 1.2,
           ),
         ),
       ),

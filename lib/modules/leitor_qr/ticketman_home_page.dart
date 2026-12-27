@@ -65,7 +65,6 @@ class _TicketmanHomePageState extends State<TicketmanHomePage> {
 
       appBar: ClubbarAppBar(
         mostrarVoltar: Navigator.canPop(context),
-        logoPath: 'assets/images/logo.png',
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
